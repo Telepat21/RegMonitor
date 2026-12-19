@@ -1,0 +1,69 @@
+#pragma code_page(65001)
+
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+1 24 "app.manifest"
+
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "&Файл"
+    BEGIN
+        MENUITEM "&Експорт у CSV...\tCtrl+S", IDM_EXPORT
+        MENUITEM SEPARATOR
+        MENUITEM "В&ихід",                    IDM_EXIT
+    END
+    POPUP "&Моніторинг"
+    BEGIN
+        MENUITEM "&Старт\tF5",                IDM_START
+        MENUITEM "С&топ\tShift+F5",           IDM_STOP
+        MENUITEM SEPARATOR
+        MENUITEM "&Очистити журнал",          IDM_CLEAR
+    END
+    POPUP "&Довідка"
+    BEGIN
+        MENUITEM "&Про програму...",          IDM_ABOUT
+    END
+END
+
+IDD_BROWSE DIALOGEX 0, 0, 320, 300
+STYLE DS_MODALFRAME | DS_CENTER | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Вибір ключа реєстру"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "", IDC_TREE, "SysTreeView32",
+                    TVS_HASBUTTONS | TVS_HASLINES | TVS_LINESATROOT | TVS_SHOWSELALWAYS |
+                    WS_BORDER | WS_TABSTOP,
+                    7, 7, 306, 248
+    EDITTEXT        IDC_BROWSE_PATH, 7, 260, 306, 14, ES_AUTOHSCROLL | ES_READONLY
+    DEFPUSHBUTTON   "OK",        IDOK,     209, 279, 50, 14
+    PUSHBUTTON      "Скасувати", IDCANCEL, 263, 279, 50, 14
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION    1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK  0x3fL
+ FILEFLAGS      0x0L
+ FILEOS         VOS_NT_WINDOWS32
+ FILETYPE       VFT_APP
+ FILESUBTYPE    VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "042204b0"
+        BEGIN
+            VALUE "FileDescription",  "Монітор стану реєстру Windows"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "RegMonitor"
+            VALUE "OriginalFilename", "RegMonitor.exe"
+            VALUE "ProductName",      "RegMonitor"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x422, 1200
+    END
+END
