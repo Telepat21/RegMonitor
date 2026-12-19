@@ -52,26 +52,3 @@ src/
 Оптимізація: якщо `LastWriteTime` ключа (з `RegQueryInfoKey`) не змінився, його значення не перечитуються, а копіюються з попереднього знімка.
 
 Обмеження: `RegNotifyChangeKeyValue` не повідомляє, *що саме* змінилося і *який процес* це зробив. Саме тому програма порівнює знімки. Щоб визначити процес, потрібен ETW або драйвер (як у Process Monitor). Також кілька змін за час debounce об'єднуються в одну різницю.
-
-## Збирання
-
-Потрібні Windows 10 або 11 і Visual Studio 2022 з компонентом «Desktop development with C++». CMake входить до складу VS.
-
-**Варіант 1 — Visual Studio:**
-1. File → Open → Folder… і вибрати папку проєкту (VS сам розпізнає `CMakeLists.txt`).
-2. Вибрати конфігурацію `x64-Release`.
-3. Build → Build All.
-4. Запускати `RegMonitor.exe`.
-
-**Варіант 2 — командний рядок** (Developer Command Prompt for VS 2022):
-```bat
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Release
-build\Release\RegMonitor.exe
-```
-
-**Варіант 3 — MinGW-w64 (MSYS2):**
-```bat
-cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-```
